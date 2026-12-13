@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ten data-driven answers about home sales in college towns.">
-  <title>College-town home sales | Ten questions</title>
+  <meta name="description" content="Ten data-driven answers and insights about home sales in college towns.">
+  <title>College-town home sales | Ten questions and insights</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: light dark;
       --ink: #172a3a;
       --muted: #536678;
       --paper: #f5f7f5;
@@ -20,6 +20,7 @@
       --green: #2f7861;
       --red: #ad4b48;
       --gold: #d49a32;
+      --gray: #9eafb8;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -40,6 +41,7 @@
     .question-head { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1rem; }
     .q-number { flex: 0 0 2.7rem; width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border-radius: 50%; background: #e6f1f3; color: var(--blue); font-weight: 800; }
     .question h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.25; font-weight: 500; margin: .28rem 0 .4rem; }
+    .insight-subheading { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; line-height: 1.3; font-weight: 500; margin: 1.4rem 0 .4rem; }
     .rule { color: var(--muted); font-size: .9rem; margin: 0 0 1.15rem 3.6rem; }
     .answer { border-left: 3px solid var(--blue); padding: .15rem 0 .15rem .9rem; margin: 1rem 0 1.25rem; }
     .answer p { margin: .2rem 0; }
@@ -74,6 +76,35 @@
     footer { background: #e8eeed; padding: 2rem 1rem; color: var(--muted); font-size: .86rem; }
     footer div { max-width: 1140px; margin: auto; }
     footer p { margin: .35rem 0; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --ink: #e6edf0;
+        --muted: #afc0c9;
+        --paper: #111d24;
+        --card: #1a2a33;
+        --line: #354a55;
+        --blue: #70c4d9;
+        --blue-light: #a0d8e3;
+        --orange: #f28a5b;
+        --green: #67c5a3;
+        --red: #f0807b;
+        --gold: #e9b64d;
+        --gray: #b1c0c7;
+      }
+      header { background: #0c202a; }
+      .q-number { background: #203b46; }
+      .answer strong { color: #b8e3eb; }
+      svg .axis { stroke: #536873; }
+      th, td { border-color: #354a55; }
+      svg .grid { stroke: #2b3d47; }
+      .controls { background: #1b3039; border-color: #354a55; }
+      input, select { background: #14242c; border-color: #60737c; }
+      input:focus, select:focus { outline-color: #34788a; }
+      .loading, .error { background: #1a2a33; }
+      .error { color: #ffaaa4; border-color: #8d514f; }
+      footer { background: #17272f; }
+    }
     @media (max-width: 600px) {
       header { padding-top: 2.4rem; padding-bottom: 2.3rem; }
       main { margin-top: 1rem; }
@@ -105,11 +136,39 @@
         <div class="chart-wrap"><svg id="q1-chart" class="chart" role="img"></svg></div>
         <details><summary>Show the city-by-city figures</summary><div id="q1-table" class="table-wrap"></div></details>
       </section>
+      <section class="question" aria-labelledby="insights-title">
+        <div class="question-head"><span class="q-number" aria-hidden="true">i</span><h2 id="insights-title">Insights</h2></div>
+        <h3 class="insight-subheading">P1 (Data quality)</h3>
+        <p>One issue is the 71 implausible sale prices noted in the data guide: 40 below $10,000 and 31 above $5 million. The site keeps the source rows intact rather than silently deleting them. Q2 deliberately shows all prices and explains how upper-tail values pull the mean; Q3 makes the effect visible by comparing city mean-price ranks for all rows with ranks after applying the consistent $10,000–$5,000,000 rule. The rule retains 35,371 of 35,442 sales. Across the full dataset, mean price falls from $509,380.43 to $500,972.19, while the median remains $410,000.00. The ranking shifts are not uniform: Athens moves from 9th to 11th, Madison from 10th to 9th, and State College from 11th to 10th. The tables below report the same means and ranks used by Q3, alongside the dataset-level summary. This is why the page states its price scope next to each result: an all-row average answers a different question from an outlier-bounded comparison, and neither should be mistaken for an undisclosed cleaning step.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="chart-caption">Dataset-wide sale-price summary</caption>
+            <thead><tr><th scope="col">Price scope</th><th scope="col">Sales</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">All recorded prices</th><td>35,442</td><td>$509,380.43</td><td>$410,000.00</td></tr>
+              <tr><th scope="row">$10,000–$5,000,000 (Q3 rule)</th><td>35,371</td><td>$500,972.19</td><td>$410,000.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="chart-caption">City mean-price comparisons from Q3</caption>
+            <thead><tr><th scope="col">City</th><th scope="col">All-row mean</th><th scope="col">All-row rank</th><th scope="col">Q3-rule mean</th><th scope="col">Q3-rule rank</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Athens</th><td>$491,376.90</td><td>9</td><td>$455,638.72</td><td>11</td></tr>
+              <tr><th scope="row">Madison</th><td>$477,144.44</td><td>10</td><td>$477,144.44</td><td>9</td></tr>
+              <tr><th scope="row">State College</th><td>$473,504.15</td><td>11</td><td>$474,550.16</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="insight-subheading">P2 (Working with a coding agent)</h3>
+        <p>Using GitHub Copilot Agent made building the website faster than creating the entire experience in a Jupyter notebook. In particular, building interactive charts and filters in HTML/JavaScript went much faster than coding each interaction from scratch; visitors can change controls and see answers recalculate on the page. I would still use pandas or SQL in a notebook to inspect rows, try analysis rules, and independently verify results. One implementation mistake that needed catching was the chart renderer’s early assumption that values could not be negative. The year-over-year comparison includes decreases, so the chart needed to plot negative changes on the opposite side of zero. Fixing that reinforced that generated code still needs checks against real data and edge cases. A live, shareable interface—and especially a map connected to filters—would be more awkward to build and present in a notebook than in a web page. My preference is a combination: use Copilot Agent to assemble and iterate on the interactive site, and pandas/SQL in Jupyter for focused analysis and a second check of the numbers. The tools complement each other rather than replacing one another.</p>
+      </section>
       <section class="question" aria-labelledby="q2-title">
         <div class="question-head"><span class="q-number">Q2</span><h2 id="q2-title">Which city’s mean sale price is furthest above its median?</h2></div>
         <p class="rule">Price rule: all rows, with no price exclusions. Gap = (mean − median) ÷ median. The percent expresses how far the mean sits above the median.</p>
         <div class="answer" id="q2-answer" aria-live="polite"></div>
-        <div class="legend"><span><i class="swatch" style="background:#176b87"></i>Mean</span><span><i class="swatch" style="background:#78b4c6"></i>Median</span></div>
+        <div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>Mean</span><span><i class="swatch" style="background:var(--blue-light)"></i>Median</span></div>
         <div class="chart-wrap"><svg id="q2-chart" class="chart" role="img"></svg></div>
         <details><summary>Show the city-by-city figures</summary><div id="q2-table" class="table-wrap"></div></details>
       </section>
@@ -117,7 +176,7 @@
         <div class="question-head"><span class="q-number">Q3</span><h2 id="q3-title">How do city mean-price ranks change with the price rule?</h2></div>
         <p class="rule">Rank 1 is the highest mean. The two rankings are computed over all rows and over sale prices from $10,000 to $5,000,000 inclusive.</p>
         <div class="answer" id="q3-answer" aria-live="polite"></div>
-        <div class="legend"><span><i class="swatch" style="background:#c45b29"></i>Rank changed</span><span><i class="swatch" style="background:#9eafb8"></i>Same rank</span></div>
+        <div class="legend"><span><i class="swatch" style="background:var(--orange)"></i>Rank changed</span><span><i class="swatch" style="background:var(--gray)"></i>Same rank</span></div>
         <div class="chart-wrap"><svg id="q3-chart" class="chart" role="img"></svg></div>
         <details><summary>Show the city-by-city figures</summary><div id="q3-table" class="table-wrap"></div></details>
       </section>
@@ -199,7 +258,19 @@
     const PRICE_MIN = 10000;
     const PRICE_MAX = 5000000;
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const PALETTE = { blue: "#176b87", light: "#78b4c6", orange: "#c45b29", green: "#2f7861", red: "#ad4b48", gray: "#9eafb8", gold: "#d49a32" };
+    function readPalette() {
+      const theme = getComputedStyle(document.documentElement);
+      return {
+        blue: theme.getPropertyValue("--blue").trim(),
+        light: theme.getPropertyValue("--blue-light").trim(),
+        orange: theme.getPropertyValue("--orange").trim(),
+        green: theme.getPropertyValue("--green").trim(),
+        red: theme.getPropertyValue("--red").trim(),
+        gray: theme.getPropertyValue("--gray").trim(),
+        gold: theme.getPropertyValue("--gold").trim()
+      };
+    }
+    const PALETTE = readPalette();
     const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
     const currencyFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const integerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
@@ -562,6 +633,13 @@
       table("q10-table", ["Distance interval (miles)", "Sales"], bins.map((bin) => [`${fmtNumber(bin.start, 1)}–${fmtNumber(bin.end, 1)}`, integerFormat.format(bin.count)]));
     }
     function renderDynamic() { renderQ7(); renderQ8(); renderQ9(); renderQ10(); }
+    const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+    colorScheme.addEventListener("change", () => {
+      Object.assign(PALETTE, readPalette());
+      if (!$("dashboard").hidden) {
+        renderQ1(); renderQ2(); renderQ3(); renderQ4(); renderQ5(); renderQ6(); renderDynamic();
+      }
+    });
     async function init() {
       try {
         const response = await fetch("data/college_town_home_sales.csv");
